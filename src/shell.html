@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0a0d">
+<title>МАЯК — пиксельный комикс</title>
+<meta name="claude:search" content="Мрачная пиксельная приключенческая игра-комикс на русском для телефона. Игрок ведёт героев через заснеженный город к маяку на телевышке: диалоги с выбором, исследование сцен и мини-игры с касаниями. Тёмная объёмная пиксельная графика с тёплым светом ламп, похожая на survival-хорроры и визуальные новеллы.">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="caps"></div>
+    <div id="mur"></div>
+    <div id="hint" class="hidden"></div>
+    <div id="toast"></div>
+    <button id="pauseBtn" class="hidden" aria-label="Пауза">❚❚</button>
+  </div>
+  <div id="dock">
+    <div id="box" class="hidden">
+      <canvas id="face" width="64" height="64"></canvas>
+      <div class="bt"><div class="name"></div><div class="txt"></div></div>
+      <div class="more">▼</div>
+    </div>
+    <div id="timer" class="hidden"><i></i></div>
+    <div id="choices"></div>
+  </div>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="menu" class="screen">
+    <div class="logo"><h1>МАЯК</h1><p>сорок километров до света</p></div>
+    <div class="mcol">
+      <button data-a="continue" id="btnCont" class="mbtn main">Продолжить<small id="contSub"></small></button>
+      <button data-a="new" class="mbtn">Новая игра</button>
+      <button data-a="chapters" class="mbtn">Главы</button>
+      <button data-a="gallery" class="mbtn">Фотографии</button>
+      <button data-a="settings" class="mbtn">Настройки</button>
+    </div>
+    <div class="foot"><i class="led"></i>третий канал · 21:00 · лучше в наушниках</div>
+  </div>
+  <div id="tapstart" class="screen"><div class="tlogo">МАЯК</div><div class="blink">Коснитесь экрана</div><small>звук включится после касания</small></div>
+
+  <div id="settings" class="screen panel">
+    <h2>Настройки</h2>
+    <label>Музыка <input type="range" id="sMusic" min="0" max="100"></label>
+    <label>Звуки <input type="range" id="sSfx" min="0" max="100"></label>
+    <div class="row"><span>Скорость текста</span><div class="seg" id="sSpeed"><button data-v="0">медл.</button><button data-v="1">норм.</button><button data-v="2">быстро</button></div></div>
+    <div class="row"><span>Тряска экрана</span><button class="tog" id="sShake"></button></div>
+    <div class="row"><span>Вибрация</span><button class="tog" id="sVib"></button></div>
+    <div class="row"><span>Вспышки и мерцание</span><button class="tog" id="sFx"></button></div>
+    <div class="row"><span>Крупный текст</span><button class="tog" id="sBig"></button></div>
+    <button class="pbtn" data-a="back">Назад</button>
+    <button class="pbtn small danger" data-a="wipe">Стереть сохранения</button>
+  </div>
+
+  <div id="chapters" class="screen panel"><h2>Главы</h2><div id="chList" class="col"></div><button class="pbtn" data-a="back">Назад</button></div>
+  <div id="gallery" class="screen panel"><h2>Фотографии</h2><div id="gal"></div><button class="pbtn" data-a="back">Назад</button></div>
+  <div id="photoView" class="screen"><div class="polar"><img id="pvImg" alt=""><p id="pvT"></p></div></div>
+
+  <div id="pause" class="screen panel">
+    <h2>Пауза</h2>
+    <button class="pbtn" data-a="resume">Продолжить</button>
+    <button class="pbtn" data-a="settings">Настройки</button>
+    <button class="pbtn" data-a="restartSeg">Начать сцену заново</button>
+    <button class="pbtn" data-a="restartGame">Начать игру заново</button>
+    <button class="pbtn" data-a="toMenu">Главное меню</button>
+  </div>
+
+  <div id="dead" class="screen">
+    <p id="deadWhy"></p>
+    <div class="dlast"><small><i class="led"></i><span id="deadWho"></span></small><p id="deadLast"></p></div>
+    <button class="pbtn" data-a="retry">Ответить: два щелчка<small>попробовать снова</small></button>
+    <button class="pbtn small" data-a="toMenu">Главное меню</button>
+  </div>
+
+  <div id="ending" class="screen panel">
+    <h2>Что стало с ними</h2>
+    <div id="fates"></div>
+    <p id="endStats"></p>
+    <button class="pbtn" data-a="gallery">Фотографии</button>
+    <button class="pbtn" data-a="toMenu">Главное меню</button>
+  </div>
+
+  <div id="title" class="hidden"><div class="t1"></div><div class="t2"></div></div>
+</div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
